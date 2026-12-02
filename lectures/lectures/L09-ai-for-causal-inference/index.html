@@ -21,7 +21,27 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
-</style>
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
@@ -75,6 +95,35 @@ ul.task-list li input[type="checkbox"] {
   }
 }</script>
 
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN") {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 </head>
 
@@ -359,8 +408,42 @@ ul.task-list li input[type="checkbox"] {
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#what-can-ai-contribute-to-a-causal-study" id="toc-what-can-ai-contribute-to-a-causal-study" class="nav-link active" data-scroll-target="#what-can-ai-contribute-to-a-causal-study">What can AI contribute to a causal study?</a></li>
+  <li><a href="#use-predictions-without-replacing-the-experiment" id="toc-use-predictions-without-replacing-the-experiment" class="nav-link" data-scroll-target="#use-predictions-without-replacing-the-experiment">Use predictions without replacing the experiment</a>
+  <ul class="collapse">
+  <li><a href="#correct-the-average-prediction-with-actual-responses" id="toc-correct-the-average-prediction-with-actual-responses" class="nav-link" data-scroll-target="#correct-the-average-prediction-with-actual-responses">Correct the average prediction with actual responses</a></li>
+  <li><a href="#unbiasedness-does-not-guarantee-smaller-variance" id="toc-unbiasedness-does-not-guarantee-smaller-variance" class="nav-link" data-scroll-target="#unbiasedness-does-not-guarantee-smaller-variance">Unbiasedness does not guarantee smaller variance</a></li>
+  </ul></li>
+  <li><a href="#let-the-experiment-determine-how-much-to-use-a-prediction" id="toc-let-the-experiment-determine-how-much-to-use-a-prediction" class="nav-link" data-scroll-target="#let-the-experiment-determine-how-much-to-use-a-prediction">Let the experiment determine how much to use a prediction</a>
+  <ul class="collapse">
+  <li><a href="#a-practical-regression-adjustment" id="toc-a-practical-regression-adjustment" class="nav-link" data-scroll-target="#a-practical-regression-adjustment">A practical regression adjustment</a></li>
+  <li><a href="#arbour-and-colleagues-an-existing-estimator-new-predictors" id="toc-arbour-and-colleagues-an-existing-estimator-new-predictors" class="nav-link" data-scroll-target="#arbour-and-colleagues-an-existing-estimator-new-predictors">Arbour and colleagues: an existing estimator, new predictors</a></li>
+  </ul></li>
+  <li><a href="#rich-inputs-and-nuisance-estimation" id="toc-rich-inputs-and-nuisance-estimation" class="nav-link" data-scroll-target="#rich-inputs-and-nuisance-estimation">Rich inputs and nuisance estimation</a>
+  <ul class="collapse">
+  <li><a href="#engh-and-aronow-use-guesses-as-features-not-final-answers" id="toc-engh-and-aronow-use-guesses-as-features-not-final-answers" class="nav-link" data-scroll-target="#engh-and-aronow-use-guesses-as-features-not-final-answers">Engh and Aronow: use guesses as features, not final answers</a></li>
+  <li><a href="#the-underlying-statistical-argument" id="toc-the-underlying-statistical-argument" class="nav-link" data-scroll-target="#the-underlying-statistical-argument">The underlying statistical argument</a></li>
+  </ul></li>
+  <li><a href="#what-else-does-recent-evidence-show" id="toc-what-else-does-recent-evidence-show" class="nav-link" data-scroll-target="#what-else-does-recent-evidence-show">What else does recent evidence show?</a>
+  <ul class="collapse">
+  <li><a href="#predicting-an-experiment-is-different-from-analyzing-one" id="toc-predicting-an-experiment-is-different-from-analyzing-one" class="nav-link" data-scroll-target="#predicting-an-experiment-is-different-from-analyzing-one">Predicting an experiment is different from analyzing one</a></li>
+  </ul></li>
+  <li><a href="#automated-research-what-does-a-checked-proof-establish" id="toc-automated-research-what-does-a-checked-proof-establish" class="nav-link" data-scroll-target="#automated-research-what-does-a-checked-proof-establish">Automated research: what does a checked proof establish?</a>
+  <ul class="collapse">
+  <li><a href="#tan-and-syrgkanis-causalsmith" id="toc-tan-and-syrgkanis-causalsmith" class="nav-link" data-scroll-target="#tan-and-syrgkanis-causalsmith">Tan and Syrgkanis: CausalSmith</a></li>
+  <li><a href="#three-checks-that-should-not-be-collapsed" id="toc-three-checks-that-should-not-be-collapsed" class="nav-link" data-scroll-target="#three-checks-that-should-not-be-collapsed">Three checks that should not be collapsed</a></li>
+  </ul></li>
+  <li><a href="#a-workflow-worth-trusting" id="toc-a-workflow-worth-trusting" class="nav-link" data-scroll-target="#a-workflow-worth-trusting">A workflow worth trusting</a></li>
+  <li><a href="#advanced-material-the-partially-linear-remainder" id="toc-advanced-material-the-partially-linear-remainder" class="nav-link" data-scroll-target="#advanced-material-the-partially-linear-remainder">Advanced material: the partially linear remainder</a></li>
+  <li><a href="#further-reading" id="toc-further-reading" class="nav-link" data-scroll-target="#further-reading">Further reading</a></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
@@ -369,7 +452,7 @@ ul.task-list li input[type="checkbox"] {
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
 <h1 class="title"><span class="chapter-title">L09: AI for Causal Inference</span></h1>
-<p class="subtitle lead">A structured survey of a rapidly changing literature</p>
+<p class="subtitle lead">Predictions, experiments, and automated research</p>
 </div>
 
 
@@ -395,23 +478,258 @@ ul.task-list li input[type="checkbox"] {
 <div class="lecture-provenance">
 <p><strong>Lecture brief:</strong> <a href="brief.html">View the source <code>brief.md</code></a> · <a href="../../how-notes-are-made.html">How these notes are made</a></p>
 </div>
-<p><strong>Download:</strong> <a href="../../pdf/lectures/L09-ai-for-causal-inference.pdf">Lecture PDF</a></p>
-<!-- GENERATION: PENDING -->
-<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout callout-style-default callout-tip callout-titled" title="Lecture outline">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-Note
+Lecture outline
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Lecture notes will be generated after a current literature search.</p>
+<ul>
+<li>Use AI predictions to improve an experiment without treating them as observed outcomes.</li>
+<li>See why calibrating predictions matters, even when an estimator already corrects their bias.</li>
+<li>Connect language-model features to nuisance estimation and double machine learning.</li>
+<li>Examine what automated proof checking can establish, and what remains a scientific judgment.</li>
+</ul>
+</div>
+</div>
+<p><strong>Download:</strong> <a href="../../pdf/lectures/L09-ai-for-causal-inference.pdf">Lecture PDF</a></p>
+<section id="what-can-ai-contribute-to-a-causal-study" class="level2">
+<h2 class="anchored" data-anchor-id="what-can-ai-contribute-to-a-causal-study">What can AI contribute to a causal study?</h2>
+<p>Suppose we are planning an experiment on two versions of a fundraising email. We have past donation records and free-text descriptions of donors’ interests. A language model might use that information to predict each donor’s response to either message. It might also write an analysis script, suggest an estimator, or propose a theorem about that estimator. These are different contributions, and they need different checks.</p>
+<p>A predicted donation is not an observed donation. A suggested adjustment set is not evidence that confounding has been removed. A plausible proof is not necessarily a correct proof. Yet none of these observations makes the model’s output useless. The question is how to incorporate it into a procedure whose justification we can inspect.</p>
+<p>This lecture develops two uses of AI: supplying useful predictions to a statistical estimator, and helping construct mathematical arguments. The first connects directly to regression adjustment in L02 and AIPW in L08. The second returns to a distinction that runs through the course: a conclusion can be valid under stated assumptions without those assumptions describing the study we actually have.</p>
+<p>The literature discussion is a snapshot as of <strong>December 2, 2026</strong>. Several papers are preprints. The statistical calculations below are classroom developments of earlier course material; reported applications are evidence about particular uses of AI, not guarantees about future models or settings.</p>
+</section>
+<section id="use-predictions-without-replacing-the-experiment" class="level2">
+<h2 class="anchored" data-anchor-id="use-predictions-without-replacing-the-experiment">Use predictions without replacing the experiment</h2>
+<p>There are <span class="math inline">\(N\)</span> donors. For donor <span class="math inline">\(i\)</span>, let <span class="math inline">\(Y_i(z)\)</span> be the donation under message <span class="math inline">\(z\in\{0,1\}\)</span>. Assume consistency and no interference. Under complete randomization, exactly <span class="math inline">\(N_1\)</span> donors receive message 1 and <span class="math inline">\(N_0=N-N_1\)</span> receive message 0, with both counts positive. Let <span class="math inline">\(Z_i\in\{0,1\}\)</span> indicate the assigned message, so the observed donation is <span class="math inline">\(Y_i^{\mathrm{obs}}=Y_i(Z_i)\)</span>. We seek the finite-population effect</p>
+<p><span class="math display">\[
+\tau=\overline Y(1)-\overline Y(0),
+\qquad \overline Y(z)=\frac1N\sum_iY_i(z).
+\]</span></p>
+<p>Let <span class="math inline">\(s_i(z)\)</span> be a scalar prediction of donor <span class="math inline">\(i\)</span>’s donation under message <span class="math inline">\(z\)</span>. Generate both predictions using baseline information and the two message descriptions, without using realized assignments or experimental outcomes. Hold these predictions fixed in the randomization analysis. If generation is stochastic, we condition on its realized outputs, generated independently of assignment. A prediction may be systematically wrong; we do not assume that <span class="math inline">\(s_i(z)=Y_i(z)\)</span> or that it is a correct conditional expectation.</p>
+<section id="correct-the-average-prediction-with-actual-responses" class="level3">
+<h3 class="anchored" data-anchor-id="correct-the-average-prediction-with-actual-responses">Correct the average prediction with actual responses</h3>
+<p>The average predicted effect, <span class="math inline">\(N^{-1}\sum_i\{s_i(1)-s_i(0)\}\)</span>, is available before the experiment. But randomization cannot make this fixed number equal the human treatment effect. We need the responses to learn what the predictions missed.</p>
+<p>Write <span class="math inline">\(\overline s(z)=N^{-1}\sum_i s_i(z)\)</span> for the mean prediction over all donors, and <span class="math inline">\(\overline s_z^{\mathrm{obs}}=N_z^{-1}\sum_{i:Z_i=z}s_i(z)\)</span> for the corresponding mean in assigned arm <span class="math inline">\(z\)</span>. Correct the all-donor prediction by the mean observed prediction error:</p>
+<p><span id="eq-l09-corrected-mean"><span class="math display">\[
+\begin{aligned}
+\widehat\mu_z^{\mathrm{corr}}
+&amp;=\overline s(z)
+  +\frac1{N_z}\sum_{i:Z_i=z}\{Y_i^{\mathrm{obs}}-s_i(z)\}\\
+&amp;=\overline Y_z^{\mathrm{obs}}
+  +\overline s(z)-\overline s_z^{\mathrm{obs}},
+\end{aligned}
+\tag{1}\]</span></span></p>
+<p>where <span class="math inline">\(\overline Y_z^{\mathrm{obs}}\)</span> is the observed arm mean. This is the L08 augmentation formula with assignment probability <span class="math inline">\(N_z/N\)</span>.</p>
+<p>Every donor has the same probability of entering arm <span class="math inline">\(z\)</span>. Consequently,</p>
+<p><span class="math display">\[
+\mathbb E_Z\!\left[
+\frac1{N_z}\sum_{i:Z_i=z}\{Y_i(z)-s_i(z)\}\right]
+=\frac1N\sum_i\{Y_i(z)-s_i(z)\}.
+\]</span></p>
+<p>Adding <span class="math inline">\(\overline s(z)\)</span> recovers <span class="math inline">\(\overline Y(z)\)</span>. Thus <span class="math inline">\(\widehat\tau^{\mathrm{corr}}
+=\widehat\mu_1^{\mathrm{corr}}-\widehat\mu_0^{\mathrm{corr}}\)</span> is <strong>exactly design-unbiased for fixed predictions</strong>. The experiment, not the credibility of the language model, justifies the correction.</p>
+<p>For example, suppose the mean predicted donation under message 1 is $12 across all donors. Among assigned recipients, the predicted mean is $15 and the actual mean is $11. The estimate is <span class="math inline">\(12+(11-15)=8\)</span> dollars. Recipients happened to have higher predicted donations than the full group; the adjustment accounts for that imbalance. It does not declare the model’s $12 prediction correct.</p>
+</section>
+<section id="unbiasedness-does-not-guarantee-smaller-variance" class="level3">
+<h3 class="anchored" data-anchor-id="unbiasedness-does-not-guarantee-smaller-variance">Unbiasedness does not guarantee smaller variance</h3>
+<p>Define fixed residual potential outcomes <span class="math inline">\(r_i(z)=Y_i(z)-s_i(z)\)</span>. The corrected estimator is a fixed predicted contrast plus a randomized difference in residual means. Applying the L01 variance identity gives</p>
+<p><span id="eq-l09-residual-variance"><span class="math display">\[
+\operatorname{Var}_Z(\widehat\tau^{\mathrm{corr}})
+=\frac{S_{r(1)}^2}{N_1}+\frac{S_{r(0)}^2}{N_0}
+-\frac{S_{r(1)-r(0)}^2}{N},
+\tag{2}\]</span></span></p>
+<p>where each <span class="math inline">\(S^2\)</span> is the finite-population variance of the indicated vector, with denominator <span class="math inline">\(N-1\)</span>. Predictions help when they remove variation relevant to the randomized contrast. Poor predictions can instead add variation.</p>
+<p>Consider a deliberately simple example: every donor has <span class="math inline">\(Y_i(1)=Y_i(0)=10\)</span>, so difference in means is always zero. Give both arms the same nonconstant prediction <span class="math inline">\(s_i(1)=s_i(0)=10+u_i\)</span>, where the fixed numbers <span class="math inline">\(u_i\)</span> are unrelated guesses. Then the corrected contrast is <span class="math inline">\(-\overline u_1^{\mathrm{obs}}+\overline u_0^{\mathrm{obs}}\)</span>, with variance <span class="math inline">\(S_u^2(1/N_1+1/N_0)&gt;0\)</span>. The estimator remains unbiased but is worse.</p>
+<p>By contrast, adding a constant to every prediction within an arm changes neither <a href="#eq-l09-corrected-mean" class="quarto-xref">Equation&nbsp;<span>1</span></a> nor its variance: the constant cancels between the full-population and arm prediction means. For this design, miscalibrated variation is the concern, not a constant offset by itself.</p>
+</section>
+</section>
+<section id="let-the-experiment-determine-how-much-to-use-a-prediction" class="level2">
+<h2 class="anchored" data-anchor-id="let-the-experiment-determine-how-much-to-use-a-prediction">Let the experiment determine how much to use a prediction</h2>
+<p>A model might distinguish likely donors from unlikely donors while exaggerating their differences. Rather than forcing a one-dollar adjustment for every predicted dollar, we can estimate how strongly the prediction relates to the observed outcome. This is <strong>calibration</strong> here: learning a mapping from prediction scores to outcomes, not adjusting sampling weights.</p>
+<p>For one arm and a coefficient <span class="math inline">\(b_z\)</span> fixed before assignment, replace <a href="#eq-l09-corrected-mean" class="quarto-xref">Equation&nbsp;<span>1</span></a> by</p>
+<p><span id="eq-l09-calibration"><span class="math display">\[
+\widehat\mu_z(b_z)
+=\overline Y_z^{\mathrm{obs}}
++b_z\{\overline s(z)-\overline s_z^{\mathrm{obs}}\}.
+\tag{3}\]</span></span></p>
+<p>Every fixed <span class="math inline">\(b_z\)</span> preserves unbiasedness. Setting <span class="math inline">\(b_z=0\)</span> ignores the prediction; setting <span class="math inline">\(b_z=1\)</span> gives the previous correction. The coefficient controls how much predicted imbalance is removed.</p>
+<p>To see its role, temporarily suppress the arm subscript. Let <span class="math inline">\(S_Y^2\)</span> and <span class="math inline">\(S_s^2\)</span> be the finite-population variances of outcomes and scores, and let <span class="math inline">\(S_{Y,s}\)</span> be their covariance. The residual variance is</p>
+<p><span class="math display">\[
+S_{Y-bs}^2=S_Y^2-2bS_{Y,s}+b^2S_s^2.
+\]</span></p>
+<p>If <span class="math inline">\(S_s^2&gt;0\)</span>, its minimum occurs at <span class="math inline">\(b^*=S_{Y,s}/S_s^2\)</span>, giving <span class="math inline">\(S_Y^2-S_{Y,s}^2/S_s^2\)</span>. A score can be useful even on the wrong scale: if <span class="math inline">\(s_i=100Y_i\)</span>, the oracle coefficient is <span class="math inline">\(1/100\)</span>, not 1. If covariance is zero, the oracle ignores the score. This is a calculation for one arm’s residual variance; the treatment-effect variance also contains the final term in <a href="#eq-l09-residual-variance" class="quarto-xref">Equation&nbsp;<span>2</span></a>.</p>
+<section id="a-practical-regression-adjustment" class="level3">
+<h3 class="anchored" data-anchor-id="a-practical-regression-adjustment">A practical regression adjustment</h3>
+<p>The oracle coefficient uses unobserved potential outcomes. In practice, fit the adjustment using observed outcomes. Both predictions may be informative about either arm, so collect them and ordinary baseline covariates into a common vector</p>
+<p><span class="math display">\[
+H_i=\bigl(s_i(0),s_i(1),X_i^\top\bigr)^\top,
+\qquad \overline H=\frac1N\sum_i H_i.
+\]</span></p>
+<p>Here <span class="math inline">\(X_i\)</span> is a vector of baseline covariates, and <span class="math inline">\(H_i\)</span> stacks those covariates with the two scalar predictions. Remove constant or redundant columns, such as duplicate scores. Fit a separate least-squares regression in each arm,</p>
+<p><span class="math display">\[
+Y_i^{\mathrm{obs}}\ \text{on}\ 1\ \text{and}\ (H_i-\overline H),
+\qquad i:Z_i=z.
+\]</span></p>
+<p>Subtract the fitted intercept for arm 0 from the fitted intercept for arm 1. Each intercept predicts its arm’s mean at the <strong>same full-population mean of the covariates</strong>. Equivalently, run one regression with treatment, centered covariates, and all treatment-by-covariate interactions.</p>
+<p>This is the fully interacted adjustment studied by <span class="citation" data-cites="lin2013">Lin (<a href="../L04-positivity-partial-identification/index.html#ref-lin2013" role="doc-biblioref">2013</a>)</span>. Under complete randomization and the fixed-dimensional regularity conditions behind that result, its asymptotic variance is no larger than that of difference in means. Conditions include stable moments, a nonsingular limiting covariate covariance matrix, no dominating units, and treatment fractions bounded away from zero and one. Heteroskedasticity-robust standard errors support asymptotically conservative inference for the finite-population effect.</p>
+<p>The guarantee is <strong>asymptotic</strong>. Coefficients fitted from experimental outcomes are random, so the earlier exact unbiasedness proof for fixed coefficients no longer applies. Arbitrary high-dimensional regressions, model search, and small samples do not inherit a blanket guarantee.</p>
+</section>
+<section id="arbour-and-colleagues-an-existing-estimator-new-predictors" class="level3">
+<h3 class="anchored" data-anchor-id="arbour-and-colleagues-an-existing-estimator-new-predictors">Arbour and colleagues: an existing estimator, new predictors</h3>
+<p><span class="citation" data-cites="arbour2026aivariance">Arbour et al. (<a href="../L04-positivity-partial-identification/index.html#ref-arbour2026aivariance" role="doc-biblioref">2026</a>)</span> argue that AI-generated predictions should enter randomized-experiment analysis as auxiliary covariates in familiar regression adjustment. Their contribution is chiefly to clarify this use, compare it with uncalibrated alternatives, and study implementation and empirical gains, rather than propose a new identification strategy.</p>
+<p>Their applications cover survey experiments, email marketing, and an online platform. Improvements are context-dependent: ordinary tabular prediction can outperform LLM predictions, while AI can add information from unstructured inputs. In the platform example, reported variance reduction relative to the unadjusted estimate increases from 15.5 percent using baseline outcomes to 16.4 percent when AI predictions are added. This is an incremental gain, not a claim that AI eliminates most experimental noise. The paper also recommends retaining continuous scores when possible rather than discarding information by turning them into binary predictions.</p>
+<p>The appropriate interpretation of its precision protection is the asymptotic regression result just stated, not exact finite-sample improvement for every AI-assisted estimator.</p>
+</section>
+</section>
+<section id="rich-inputs-and-nuisance-estimation" class="level2">
+<h2 class="anchored" data-anchor-id="rich-inputs-and-nuisance-estimation">Rich inputs and nuisance estimation</h2>
+<p>In an experiment, a poor baseline feature primarily threatens precision. In an observational study, discarding information can also threaten identification. Suppose a product listing contains text and images that help explain both its price and its seller’s reputation. An <strong>embedding</strong> maps those inputs to a numerical vector. An LLM-generated price guess is a different, task-directed numerical summary. Neither summary is automatically a sufficient adjustment set.</p>
+<section id="engh-and-aronow-use-guesses-as-features-not-final-answers" class="level3">
+<h3 class="anchored" data-anchor-id="engh-and-aronow-use-guesses-as-features-not-final-answers">Engh and Aronow: use guesses as features, not final answers</h3>
+<p><span class="citation" data-cites="engh2025llmexpectations">Engh and Aronow (<a href="../L04-positivity-partial-identification/index.html#ref-engh2025llmexpectations" role="doc-biblioref">2025</a>)</span> study 333 sold jewelry listings from online auctions. Their treatment is seller-feedback quantile, their outcome is log price, and their controls are listing text and images. This is an observational, continuous-treatment application of partially linear DML, not the binary-treatment AIPW estimator of L08.</p>
+<p>They ask an LLM to predict outcomes and treatment from listing information, then add those guesses to embedding-based nuisance regressions. The guesses receive fitted coefficients; they are not substituted directly for the true conditional expectations. Cross-fitting supplies held-out predictions. Adding guesses improves outcome prediction and reduces the reported treatment-coefficient standard error in this application, with little improvement in treatment prediction. This is promising case-study evidence, not a uniform efficiency theorem. The authors set aside selection concerns from restricting analysis to sold items; the model’s causal interpretation still needs substantive justification.</p>
+</section>
+<section id="the-underlying-statistical-argument" class="level3">
+<h3 class="anchored" data-anchor-id="the-underlying-statistical-argument">The underlying statistical argument</h3>
+<p>To understand this class of applications, change from a fixed experiment to i.i.d. records <span class="math inline">\((X_i,D_i,Y_i)\)</span>, <span class="math inline">\(i=1,\ldots,n\)</span>. Here <span class="math inline">\(D_i\)</span> is a scalar, possibly continuous treatment, <span class="math inline">\(Y_i\)</span> is the observed outcome, and <span class="math inline">\(X_i\)</span> collects pretreatment information. We use <span class="math inline">\(D\)</span> to distinguish this treatment from the binary assignment <span class="math inline">\(Z\)</span> used elsewhere. Consider the partially linear model</p>
+<p><span class="math display">\[
+Y_i=\theta D_i+g(X_i)+U_i,
+\qquad \mathbb E(U_i\mid D_i,X_i)=0.
+\]</span></p>
+<p>The target <span class="math inline">\(\theta\)</span> is a constant slope in the conditional mean. Interpreting it as a causal response to changing <span class="math inline">\(D\)</span> requires an appropriate intervention and identification assumptions; the displayed regression restriction alone does not establish that interpretation.</p>
+<p>Define <span class="math inline">\(\ell(x)=\mathbb E(Y\mid X=x)\)</span> and <span class="math inline">\(v(x)=\mathbb E(D\mid X=x)\)</span>. Conditional averaging gives <span class="math inline">\(\ell(X)=\theta v(X)+g(X)\)</span>. Subtract this from the outcome equation:</p>
+<p><span id="eq-l09-partialling-out"><span class="math display">\[
+Y-\ell(X)=\theta\{D-v(X)\}+U.
+\tag{4}\]</span></span></p>
+<p>If <span class="math inline">\(\mathbb E[(D-v(X))^2]&gt;0\)</span>, the slope can be recovered by regressing the outcome residual on the treatment residual. This partialling-out construction predates LLMs <span class="citation" data-cites="robinson1988">(<a href="../L04-positivity-partial-identification/index.html#ref-robinson1988" role="doc-biblioref">Robinson 1988</a>)</span>. With held-out nuisance fits, its sample analogue is</p>
+<p><span id="eq-l09-plr"><span class="math display">\[
+\widehat\theta
+=\frac{\sum_i\{D_i-\widehat v^{(-k(i))}(X_i)\}
+                 \{Y_i-\widehat\ell^{(-k(i))}(X_i)\}}
+        {\sum_i\{D_i-\widehat v^{(-k(i))}(X_i)\}^2},
+\tag{5}\]</span></span></p>
+<p>where <span class="math inline">\(k(i)\)</span> is observation <span class="math inline">\(i\)</span>’s evaluation fold and <span class="math inline">\((-k(i))\)</span> means training on the other folds. DML provides conditions for inference with such learned nuisance functions <span class="citation" data-cites="chernozhukov2018dml">(<a href="../L04-positivity-partial-identification/index.html#ref-chernozhukov2018dml" role="doc-biblioref">Chernozhukov et al. 2018</a>)</span>.</p>
+<p>Language-model output can help fit <span class="math inline">\(\ell\)</span> and <span class="math inline">\(v\)</span>, just as any informative feature can. But replacing <span class="math inline">\(X\)</span> by a compressed representation changes the conditioning information. A representation that predicts price reasonably well might omit a small but important common cause of reputation and price. Cross-fitting does not repair that omission, and a smaller standard error does not establish that it is absent.</p>
+<p>There is also no reason to transfer the exact AIPW double-robustness statement to every estimator called DML. Orthogonal scores are problem-specific. The advanced calculation below shows the remainder for <a href="#eq-l09-plr" class="quarto-xref">Equation&nbsp;<span>5</span></a>; it is not identical to the ATE remainder from L08.</p>
+</section>
+</section>
+<section id="what-else-does-recent-evidence-show" class="level2">
+<h2 class="anchored" data-anchor-id="what-else-does-recent-evidence-show">What else does recent evidence show?</h2>
+<p>Two recent papers sharpen the prediction-adjustment theme. <span class="citation" data-cites="ruan2026calm">Ruan et al. (<a href="../L04-positivity-partial-identification/index.html#ref-ruan2026calm" role="doc-biblioref">2026</a>)</span> develop <strong>CALM</strong>, which calibrates and combines LLM predictions with causal estimators. Their revised preprint treats biased predictions as auxiliary information and studies few-shot predictions: the prompt includes sampled example records with observed outcomes. Simulations calibrated to a depression-treatment experiment illustrate precision gains. Its starting AIPW estimator uses structured covariates; the prediction-based correction can exploit unstructured information those controls omit. The comparison is therefore about using additional predictive information, not surpassing the efficiency bound for the same observed-data model.</p>
+<p><span class="citation" data-cites="lowe2026llmprecision">Lowe, Sales, and Gagnon-Bartsch (<a href="../L04-positivity-partial-identification/index.html#ref-lowe2026llmprecision" role="doc-biblioref">2026</a>)</span> separate two contributions: transforming difficult covariates into usable numerical features, and importing predictive information from pretraining. Across three case studies, they find benefits especially from the first route, with pretrained knowledge helpful in some settings. This distinction suggests a useful empirical comparison: does the model help because it reads text well, or because it knows something beyond the study’s data?</p>
+<section id="predicting-an-experiment-is-different-from-analyzing-one" class="level3">
+<h3 class="anchored" data-anchor-id="predicting-an-experiment-is-different-from-analyzing-one">Predicting an experiment is different from analyzing one</h3>
+<p><span class="citation" data-cites="ashokkumar2026experiments">Ashokkumar et al. (<a href="../L04-positivity-partial-identification/index.html#ref-ashokkumar2026experiments" role="doc-biblioref">2026</a>)</span> study forecasts of experimental effects from LLM-simulated responses. Their archive includes 70 preregistered US survey experiments and 476 treatment effects; predicted and observed effects have a reported correlation of about 0.85. They also examine unpublished studies and additional megastudies. This supplies evidence that model forecasts can be informative in these domains. The object being evaluated is prediction across experiments, not design-based inference for a new human experiment.</p>
+<p>The distinction can be made without any complicated example. Suppose a forecaster always reports twice the true effect. Across studies with nonconstant effects its correlation with truth is one, yet every nonzero forecast is miscalibrated. Correlation measures association, not agreement with the identity line. Nor does average success across studies establish accuracy for a particular subgroup or intervention.</p>
+<p>Similarly, increasing the number of simulated respondents reduces Monte Carlo error around the model’s answer, not necessarily its error about humans. If that answer converges to a fixed value <span class="math inline">\(\tau_{\mathrm{AI}}\)</span>, then generating more responses need not reduce <span class="math inline">\(\tau_{\mathrm{AI}}-\tau\)</span>. A narrow simulation interval can therefore coexist with a wrong human treatment-effect prediction.</p>
+<p>Forecasts can still help prioritize interventions or plan a pilot. To use them for estimation, specify what human observations will calibrate or correct them. <strong>Prediction-powered inference</strong> supplies a related general framework for combining predictions with measured outcomes <span class="citation" data-cites="angelopoulos2023ppi">(<a href="../L04-positivity-partial-identification/index.html#ref-angelopoulos2023ppi" role="doc-biblioref">Angelopoulos et al. 2023</a>)</span>. Its common semisupervised setup has a smaller outcome-labeled sample and a larger covariate sample with predictions. That sampling arrangement is not the same as imputing both potential outcomes for each participant in an otherwise fully observed experiment. The sampling mechanism and uncertainty of the correction remain part of the analysis.</p>
+</section>
+</section>
+<section id="automated-research-what-does-a-checked-proof-establish" class="level2">
+<h2 class="anchored" data-anchor-id="automated-research-what-does-a-checked-proof-establish">Automated research: what does a checked proof establish?</h2>
+<p>The preceding methods give AI a restricted job: provide features or predictions, then let an estimator use them. The next paper gives it a larger job: propose and prove results about causal methods.</p>
+<section id="tan-and-syrgkanis-causalsmith" class="level3">
+<h3 class="anchored" data-anchor-id="tan-and-syrgkanis-causalsmith">Tan and Syrgkanis: CausalSmith</h3>
+<p>Originally released as <em>CausalForge</em>, the September 2026 revision is titled <strong>CausalSmith</strong> <span class="citation" data-cites="tan2026causalsmith">(<a href="../L04-positivity-partial-identification/index.html#ref-tan2026causalsmith" role="doc-biblioref">Tan and Syrgkanis 2026</a>)</span>. It addresses theoretical research, not automated certification of a real study’s identifying assumptions. Its pipeline proposes results, formalizes them in the Lean proof assistant, constructs machine-checked proofs using the Causalean library, and produces readable artifacts. A separate statement audit compares the formal theorem with its intended prose claim. Reusing run records and adding verified lemmas to the library provide the proposed self-improvement mechanism.</p>
+<p>The revised paper reports 144 runs: 14 accepted, 59 downgraded, and 71 failed; all accepted runs were classified as gap filling. These are the authors’ evaluation categories, not independently established judgments of research significance. They acknowledge uncertainty in statement auditing and the lack of independent human validation of research-quality ratings. The important contribution is a workflow with inspectable formal artifacts, alongside an explicit recognition that checking a proof and checking its meaning are different tasks.</p>
+</section>
+<section id="three-checks-that-should-not-be-collapsed" class="level3">
+<h3 class="anchored" data-anchor-id="three-checks-that-should-not-be-collapsed">Three checks that should not be collapsed</h3>
+<p>Consider an agent claiming to prove that the corrected estimator in <a href="#eq-l09-corrected-mean" class="quarto-xref">Equation&nbsp;<span>1</span></a> is unbiased. There are three distinct questions.</p>
+<ol type="1">
+<li><strong>Does the proof establish the formal statement?</strong> A proof checker can verify a derivation from the definitions and assumptions encoded in its formal system. We must also inspect which axioms or unproved hypotheses were admitted.</li>
+<li><strong>Is that statement the intended theorem?</strong> A formalization might assume away the hard part. For example, it could assume that each arm’s mean prediction error already equals the full-population mean prediction error, rather than derive equality in expectation from randomization. The resulting theorem could be valid but assume the very property it was meant to establish.</li>
+<li><strong>Do the assumptions describe the application?</strong> If the predictions used the experiment’s realized outcomes, a theorem about predictions fixed before assignment does not apply. Proof checking cannot establish the provenance of those predictions merely from their numerical values.</li>
+</ol>
+<p>The third issue is familiar from causal inference. We can prove an identification formula under conditional exchangeability without proving exchangeability for the study at hand. Formal verification strengthens the logical implication; it does not turn its premises into observed facts.</p>
+<p>A useful mathematical task for an agent is therefore sharply specified: start with this estimator, this assignment design, this source of randomness, and this target; derive a guarantee or find a counterexample. For example, the noisy-prediction example above disproves a universal variance-improvement claim without questioning unbiasedness. That is a more informative result than a generic assertion that an AI-assisted method is reliable.</p>
+</section>
+</section>
+<section id="a-workflow-worth-trusting" class="level2">
+<h2 class="anchored" data-anchor-id="a-workflow-worth-trusting">A workflow worth trusting</h2>
+<p>For the fundraising experiment, a defensible workflow would generate and archive both message-specific predictions using baseline donor information, prespecify how they enter adjustment, then use randomized human responses for estimation and uncertainty quantification. The predictions need not be correct. The design and analysis need to make their errors manageable.</p>
+<p>Several details deserve an explicit record:</p>
+<ul>
+<li><strong>Information available to the model.</strong> Retain prompts, model versions, generation settings, and inputs. Do not supply realized outcomes or post-treatment variables to a purported baseline predictor. Protect confidential participant information.</li>
+<li><strong>Use of the study data.</strong> Fixed externally generated scores need not be cross-fitted merely because they came from an LLM. If outcomes are used to select prompts, demonstrations, features, or learners, make those choices using only the training portion of each split, without its held-out outcomes. Low-dimensional regression calibration has its own asymptotic justification; flexible learning needs an appropriate one. Splits must respect clusters and assignment dependence, as discussed in L08.</li>
+<li><strong>Comparison and validation.</strong> Compare against difference in means and conventional covariate adjustment, not only a weak AI baseline. In simulations with known effects, report bias and interval coverage along with variance. In real data, a narrower interval is not by itself proof of valid inference. Evaluate forecasts on genuinely held-out studies where possible, checking calibration as well as correlation.</li>
+<li><strong>Scope of any mathematical guarantee.</strong> Record the estimand, assumptions, and whether the claim is exact or asymptotic. A proof about one estimator does not certify all implementations with a similar name.</li>
+</ul>
+<p>The course began by separating the science table from the observations that a design reveals. AI does not remove that distinction. It can supply better predictions of missing outcomes, and it may help us derive better ways to use observed ones. Its strongest role is often to improve a component whose contribution can be checked, while leaving the target, identification argument, and source of uncertainty explicit.</p>
+</section>
+<section id="advanced-material-the-partially-linear-remainder" class="level2">
+<h2 class="anchored" data-anchor-id="advanced-material-the-partially-linear-remainder">Advanced material: the partially linear remainder</h2>
+<p>Return to <a href="#eq-l09-partialling-out" class="quarto-xref">Equation&nbsp;<span>4</span></a>. This calculation explains why one should check an estimator’s actual error expression rather than infer double robustness from the presence of two nuisance fits.</p>
+<p>Let <span class="math inline">\(\widetilde\ell\)</span> and <span class="math inline">\(\widetilde v\)</span> be fixed working functions, as when conditioning on an independent training sample. Define their errors <span class="math inline">\(\delta_\ell(X)=\widetilde\ell(X)-\ell(X)\)</span> and <span class="math inline">\(\delta_v(X)=\widetilde v(X)-v(X)\)</span>, and write <span class="math inline">\(V=D-v(X)\)</span>. At the true slope <span class="math inline">\(\theta\)</span>, the population estimating moment is</p>
+<p><span id="eq-l09-plr-remainder"><span class="math display">\[
+\begin{aligned}
+&amp;\mathbb E\left[(D-\widetilde v(X))
+\{Y-\widetilde\ell(X)-\theta(D-\widetilde v(X))\}\right]\\
+&amp;\quad=\mathbb E\left[(V-\delta_v)
+                      (U-\delta_\ell+\theta\delta_v)\right]\\
+&amp;\quad=\mathbb E(\delta_v\delta_\ell)
+          -\theta\mathbb E(\delta_v^2).
+\end{aligned}
+\tag{6}\]</span></span></p>
+<p>The terms linear in <span class="math inline">\(V\)</span> or <span class="math inline">\(U\)</span> cancel because <span class="math inline">\(\mathbb E(V\mid X)=0\)</span> and <span class="math inline">\(\mathbb E(U\mid D,X)=0\)</span>. Hence the moment is orthogonal at the true nuisance functions. But it is not generally zero when only <span class="math inline">\(\widetilde\ell=\ell\)</span>: a wrong treatment regression leaves <span class="math inline">\(-\theta\mathbb E(\delta_v^2)\)</span>. This particular partialling-out score does not have the same either-model-correct property as the ATE score in L08.</p>
+<p>Using <span class="math inline">\(\|f\|_2=\{\mathbb E[f(X)^2]\}^{1/2}\)</span>, its absolute remainder is bounded by</p>
+<p><span class="math display">\[
+\|\delta_v\|_2
+\bigl(\|\delta_\ell\|_2+|\theta|\|\delta_v\|_2\bigr).
+\]</span></p>
+<p>For root-<span class="math inline">\(n\)</span> inference this should be <span class="math inline">\(o_p(n^{-1/2})\)</span> after substituting cross-fitted functions, together with nuisance consistency, moment and sampling conditions, and a nondegenerate residual-treatment variance. Equal <span class="math inline">\(o_p(n^{-1/4})\)</span> nuisance rates are a sufficient example, not a universal requirement. A useful LLM feature might improve these errors; it does not establish the conditions by its presence in the regression.</p>
+</section>
+<section id="further-reading" class="level2">
+<h2 class="anchored" data-anchor-id="further-reading">Further reading</h2>
+<ul>
+<li><strong>Statistical lineage.</strong> <span class="citation" data-cites="lin2013">Lin (<a href="../L04-positivity-partial-identification/index.html#ref-lin2013" role="doc-biblioref">2013</a>)</span> supplies the regression-adjustment precision result; <span class="citation" data-cites="robinson1988">Robinson (<a href="../L04-positivity-partial-identification/index.html#ref-robinson1988" role="doc-biblioref">1988</a>)</span> supplies the partialling-out construction. <span class="citation" data-cites="chernozhukov2018dml">Chernozhukov et al. (<a href="../L04-positivity-partial-identification/index.html#ref-chernozhukov2018dml" role="doc-biblioref">2018</a>)</span> develops orthogonal scores and cross-fitting. These separate the statistical method from the technology supplying predictions.</li>
+<li><strong>Predictions and measured outcomes.</strong> <span class="citation" data-cites="angelopoulos2023ppi">Angelopoulos et al. (<a href="../L04-positivity-partial-identification/index.html#ref-angelopoulos2023ppi" role="doc-biblioref">2023</a>)</span> is a useful entry to prediction-powered inference. Compare its observation pattern with the fixed experimental population considered here.</li>
+<li><strong>Recent empirical comparisons.</strong> <span class="citation" data-cites="ruan2026calm">Ruan et al. (<a href="../L04-positivity-partial-identification/index.html#ref-ruan2026calm" role="doc-biblioref">2026</a>)</span> and <span class="citation" data-cites="lowe2026llmprecision">Lowe, Sales, and Gagnon-Bartsch (<a href="../L04-positivity-partial-identification/index.html#ref-lowe2026llmprecision" role="doc-biblioref">2026</a>)</span> offer complementary ways to study whether AI adds information beyond ordinary covariates. <span class="citation" data-cites="ashokkumar2026experiments">Ashokkumar et al. (<a href="../L04-positivity-partial-identification/index.html#ref-ashokkumar2026experiments" role="doc-biblioref">2026</a>)</span> instead evaluates forecasts across studies. These are different tests of usefulness.</li>
+</ul>
+</section>
+<section id="references" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="references">References</h2>
+<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" role="list" style="display: none">
+<div id="ref-angelopoulos2023ppi" class="csl-entry" role="listitem">
+Angelopoulos, Anastasios N., Stephen Bates, Clara Fannjiang, Michael I. Jordan, and Tijana Zrnic. 2023. <span>“Prediction-Powered Inference.”</span> <em>Science</em> 382 (6671): 669–74. <a href="https://doi.org/10.1126/science.adi6000">https://doi.org/10.1126/science.adi6000</a>.
+</div>
+<div id="ref-arbour2026aivariance" class="csl-entry" role="listitem">
+Arbour, David, Eli Ben-Michael, Avi Feller, Apoorva Lal, and Lo-Hua Yuan. 2026. <span>“<span>AI</span>-Assisted Variance Reduction in Randomized Experiments.”</span> In <em>Proceedings of the 32nd ACM SIGKDD Conference on Knowledge Discovery and Data Mining v.2</em>, 21–32. ACM. <a href="https://doi.org/10.1145/3770855.3817896">https://doi.org/10.1145/3770855.3817896</a>.
+</div>
+<div id="ref-ashokkumar2026experiments" class="csl-entry" role="listitem">
+Ashokkumar, Ashwini, Luke Hewitt, Isaias Ghezae, and Robb Willer. 2026. <span>“Large Language Models Can Predict the Results of Social Science Experiments.”</span> <em>Nature</em> 656: 115–22. <a href="https://doi.org/10.1038/s41586-026-10742-x">https://doi.org/10.1038/s41586-026-10742-x</a>.
+</div>
+<div id="ref-chernozhukov2018dml" class="csl-entry" role="listitem">
+Chernozhukov, Victor, Denis Chetverikov, Mert Demirer, Esther Duflo, Christian Hansen, Whitney Newey, and James Robins. 2018. <span>“Double/Debiased Machine Learning for Treatment and Structural Parameters.”</span> <em>The Econometrics Journal</em> 21 (1): C1–68. <a href="https://doi.org/10.1111/ectj.12097">https://doi.org/10.1111/ectj.12097</a>.
+</div>
+<div id="ref-engh2025llmexpectations" class="csl-entry" role="listitem">
+Engh, Chris, and P. M. Aronow. 2025. <span>“Using <span>LLMs</span> to Directly Guess Conditional Expectations Can Improve Efficiency in Causal Estimation.”</span> <a href="https://doi.org/10.48550/arXiv.2510.09684">https://doi.org/10.48550/arXiv.2510.09684</a>.
+</div>
+<div id="ref-lin2013" class="csl-entry" role="listitem">
+Lin, Winston. 2013. <span>“Agnostic Notes on Regression Adjustments to Experimental Data: Reexamining Freedman’s Critique.”</span> <em>The Annals of Applied Statistics</em> 7 (1): 295–318. <a href="https://doi.org/10.1214/12-AOAS583">https://doi.org/10.1214/12-AOAS583</a>.
+</div>
+<div id="ref-lowe2026llmprecision" class="csl-entry" role="listitem">
+Lowe, Jaylin, Adam Sales, and Johann A. Gagnon-Bartsch. 2026. <span>“Leveraging Large Language Models to Improve Precision in Randomized Controlled Trials.”</span> <a href="https://doi.org/10.48550/arXiv.2605.30157">https://doi.org/10.48550/arXiv.2605.30157</a>.
+</div>
+<div id="ref-robinson1988" class="csl-entry" role="listitem">
+Robinson, P. M. 1988. <span>“Root-<span>N</span>-Consistent Semiparametric Regression.”</span> <em>Econometrica</em> 56 (4): 931–54. <a href="https://doi.org/10.2307/1912705">https://doi.org/10.2307/1912705</a>.
+</div>
+<div id="ref-ruan2026calm" class="csl-entry" role="listitem">
+Ruan, Xinrui, Xinwei Ma, Yingfei Wang, Waverly Wei, and Jingshen Wang. 2026. <span>“Can Language Models Boost the Power of Randomized Experiments Without Statistical Bias?”</span> <a href="https://doi.org/10.48550/arXiv.2510.05545">https://doi.org/10.48550/arXiv.2510.05545</a>.
+</div>
+<div id="ref-tan2026causalsmith" class="csl-entry" role="listitem">
+Tan, Jiyuan, and Vasilis Syrgkanis. 2026. <span>“<span>CausalSmith</span>: A Formally Grounded, Self-Improving Agentic Framework for Automated Research in Causal Inference.”</span> <a href="https://doi.org/10.48550/arXiv.2607.22511">https://doi.org/10.48550/arXiv.2607.22511</a>.
 </div>
 </div>
 
 
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
